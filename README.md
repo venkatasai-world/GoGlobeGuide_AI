@@ -1,4 +1,4 @@
-````markdown
+
 # 🌍 GlobeGuide AI
 
 > **Plan smarter. Travel better. Powered by AI.**

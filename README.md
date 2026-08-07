@@ -1,15 +1,14 @@
-
 # 🌍 GlobeGuide AI
 
-> **Plan smarter. Travel better. Powered by AI.**
+> **Plan Smarter. Travel Better. Powered by AI.**
 
 ## 📖 About the Project
 
-Planning a trip usually means opening multiple websites to check the weather, popular attractions, local food, transportation, travel costs, and safety information. While planning a trip to **Kerala**, I realized how time-consuming and inconvenient this process could be.
+Planning a trip often requires visiting multiple websites to check weather, tourist attractions, local food, transportation, travel costs, and safety information. While planning a trip to Kerala, I realized how time-consuming this process could be.
 
-That experience inspired me to build **GlobeGuide AI**—an AI-powered travel planning application that gathers everything you need for your journey in one place. Simply enter your destination, and GlobeGuide AI creates a personalized travel guide within seconds.
+To solve this problem, I built **GlobeGuide AI**, an AI-powered travel planning application that collects travel information from multiple sources and generates a personalized travel guide within seconds.
 
-The application combines live travel data with multiple AI agents to generate destination insights, budget estimates, packing suggestions, safety information, and a day-wise itinerary. Users can also download their travel guide as a PDF for offline access.
+Users simply enter a destination, and GlobeGuide AI creates a complete travel plan, including weather updates, must-visit places, local food recommendations, budget estimates, packing suggestions, safety tips, and a day-wise itinerary. The guide can also be downloaded as a PDF for offline use.
 
 ---
 
@@ -17,96 +16,87 @@ The application combines live travel data with multiple AI agents to generate de
 
 - 🌍 Destination Overview
 - 🌦️ Live Weather Updates
-- 📍 Top Tourist Attractions
+- 📍 Tourist Attractions
 - 🍜 Local Food Recommendations
 - 💰 Budget Planning
 - 🧳 Smart Packing Checklist
 - 🛡️ Safety Information
 - 📅 Personalized AI Itinerary
-- 📄 Downloadable Travel Guide PDF
+- 📄 Downloadable Travel Guide (PDF)
 
 ---
 
-## 🤖 How It Works
+## 🤖 AI Workflow
 
 ```text
-                  User Enters Destination
-                           │
-                           ▼
-             AI Travel Coordinator Agent
-                           │
-       ┌───────────┬────────────┬────────────┐
-       ▼           ▼            ▼            ▼
-   Weather      Attractions     Food      Budget
-     Agent         Agent        Agent      Agent
-       │           │            │           │
-       └───────────┴────────────┴───────────┘
-                           │
-                           ▼
-                 Safety & Packing Agent
-                           │
-                           ▼
-                  Itinerary Generator
-                           │
-                           ▼
-             Personalized Travel Guide
-                           │
-                           ▼
-                  Download as PDF
+User
+ │
+ ▼
+Destination Input
+ │
+ ▼
+Travel Coordinator Agent
+ │
+ ├── Weather Agent
+ ├── Attractions Agent
+ ├── Food Agent
+ ├── Budget Agent
+ ├── Safety Agent
+ └── Packing Agent
+ │
+ ▼
+Itinerary Generator
+ │
+ ▼
+Travel Guide PDF
 ```
 
 ---
 
-## 🚀 What Makes GlobeGuide AI Different?
+## 🚀 Performance Improvements
 
-Instead of generating travel information using a single AI prompt, GlobeGuide AI follows a multi-agent workflow where specialized AI agents work together to create a complete travel guide.
-
-During development, I also focused on improving performance and user experience by:
-
-- ⚡ Reducing unnecessary API requests
-- 🔍 Optimizing search queries using Tavily Search
-- 🖼️ Loading destination images efficiently
-- 🚀 Improving backend response times
-- 🤖 Using specialized AI agents with LangGraph
-- 🎨 Building a responsive React interface
-- 🌐 Deploying a production-ready application
+- Optimized API requests to reduce response time.
+- Integrated Tavily Search for accurate travel information.
+- Improved destination image loading.
+- Implemented a multi-agent workflow using LangGraph.
+- Designed a clean and responsive React interface.
+- Deployed the frontend on Vercel and the backend on Render.
 
 ---
 
-# 🛠️ Tech Stack
+## 🛠️ Tech Stack
 
-## Frontend
+### Frontend
 
 - React.js
-- JavaScript
+- Vite
 - HTML5
 - CSS3
-- Vite
+- JavaScript
 
-## Backend
+### Backend
 
 - Python
 - FastAPI
 - LangGraph
 - LangChain
 
-## AI & APIs
+### AI & APIs
 
 - Groq LLM
 - Tavily Search API
 - Weather API
 - Google Places API
 - Image API
-- PDF Generation
 
-## Deployment
+### Deployment
 
 - Vercel
 - Render
 
 ---
 
-# 📁 Project Structure
+## 📁 Project Structure
 
 ```text
 GlobeGuide-AI/
@@ -114,77 +104,53 @@ GlobeGuide-AI/
 ├── frontend/
 │   ├── src/
 │   ├── public/
-│   ├── assets/
 │   ├── components/
-│   ├── App.jsx
 │   └── package.json
 │
 ├── backend/
 │   ├── agents/
-│   ├── services/
 │   ├── routes/
-│   ├── models/
+│   ├── services/
 │   ├── utils/
-│   ├── prompts/
 │   ├── main.py
 │   └── requirements.txt
 │
 ├── README.md
-├── .gitignore
-└── .env.example
+├── .env.example
+└── .gitignore
 ```
 
 ---
 
-# 🚀 Getting Started
+## 🚀 Installation
 
-## 1. Clone the Repository
+### Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/globeguide-ai.git
+git clone https://github.com/venkatasai-world/GoGlobeGuide_AI.git
 
-cd GlobeGuide-AI
+cd GoGlobeGuide_AI
 ```
 
----
-
-## 2. Backend Setup
-
-Create a virtual environment.
+### Backend
 
 ```bash
+cd backend
+
 python -m venv venv
-```
 
-Activate the virtual environment.
-
-### Windows
-
-```bash
+# Windows
 venv\Scripts\activate
-```
 
-### Linux / macOS
-
-```bash
+# Linux/macOS
 source venv/bin/activate
-```
 
-Install dependencies.
-
-```bash
 pip install -r requirements.txt
-```
 
-Run the backend server.
-
-```bash
 uvicorn main:app --reload
 ```
 
----
-
-## 3. Frontend Setup
+### Frontend
 
 ```bash
 cd frontend
@@ -196,7 +162,7 @@ npm run dev
 
 ---
 
-# 🔑 Environment Variables
+## 🔑 Environment Variables
 
 Create a `.env` file inside the backend folder.
 
@@ -211,7 +177,7 @@ TAVILY_API_KEY=your_tavily_api_key
 WEATHER_API_KEY=your_weather_api_key
 
 # Google Places API
-PLACES_API_KEY=your_places_api_key
+PLACES_API_KEY=your_google_places_api_key
 
 # Image API
 IMAGE_API_KEY=your_image_api_key
@@ -219,118 +185,81 @@ IMAGE_API_KEY=your_image_api_key
 
 ---
 
-# 📷 Screenshots
+## 🌐 Live Demo
 
-You can add screenshots here.
+### 🚀 Application
 
-```text
-screenshots/
+https://go-globe-guide-ai.vercel.app
 
-home.png
+### 🔗 Backend API
 
-travel-guide.png
+https://goglobeguide-ai-1.onrender.com/docs
 
-itinerary.png
-
-pdf-download.png
-```
-
----
-
-# 🌐 Live Demo
-
-## 🚀 Application
-
-https://lnkd.in/dEdjRbWw
-
-## 📝 Development Blog
+### 📝 Development Blog
 
 https://venkatasaiblogs.vercel.app/
 
-## 📄 Sample Kerala Travel Guide
-
-https://lnkd.in/dhi4Rv5Z
-
 ---
 
-# 📚 What I Learned
+## 📚 What I Learned
 
-Building GlobeGuide AI helped me gain practical experience in:
+This project helped me strengthen my skills in:
 
-- Designing Agentic AI workflows
-- LangGraph orchestration
-- FastAPI backend development
-- React frontend development
-- REST API integration
+- Agentic AI
+- LangGraph
+- FastAPI
+- React
+- API Integration
 - Prompt Engineering
-- Multi-agent architecture
-- Performance optimization
-- PDF generation
-- Deploying full-stack applications
+- Performance Optimization
+- Full-Stack Development
+- PDF Generation
+- Cloud Deployment
 
-More importantly, this project taught me how AI can simplify real-world tasks by combining information from multiple sources into a single, personalized experience.
-
----
-
-# 🔮 Future Improvements
-
-- ✈️ Flight recommendations
-- 🏨 Hotel suggestions
-- 🗺️ Interactive maps
-- 🎙️ Voice-based travel assistant
-- 💱 Currency converter
-- 🌐 Multi-language support
-- 📶 Offline travel guides
-- 👨‍👩‍👧 Group travel planning
-- 💸 Expense tracker
-- ❤️ Favorite destinations
-- 🔔 Travel reminders
-- 📍 Nearby places recommendation
+More importantly, it showed me how AI can simplify travel planning by combining information from multiple sources into a single, personalized experience.
 
 ---
 
-# 🤝 Contributing
+## 🔮 Future Improvements
+
+- ✈️ Flight Recommendations
+- 🏨 Hotel Suggestions
+- 🗺️ Interactive Maps
+- 🎙️ Voice-Based Assistant
+- 💱 Currency Converter
+- 🌐 Multi-Language Support
+- 📶 Offline Travel Guides
+- 👨‍👩‍👧 Group Trip Planning
+- 💸 Expense Tracker
+
+---
+
+## 🤝 Contributing
 
 Contributions are welcome.
 
-1. Fork the repository.
-2. Create a feature branch.
-
-```bash
-git checkout -b feature-name
-```
-
+1. Fork this repository.
+2. Create a new feature branch.
 3. Commit your changes.
-
-```bash
-git commit -m "Add new feature"
-```
-
-4. Push your branch.
-
-```bash
-git push origin feature-name
-```
-
+4. Push the branch.
 5. Open a Pull Request.
 
 ---
 
-# 📜 License
+## 📄 License
 
-This project is licensed under the **MIT License**.
+This project is licensed under the MIT License.
 
 ---
 
-# 👨‍💻 Author
+## 👨‍💻 Author
 
-## Merugu Venkatasai
+**Merugu Venkatasai**
 
 **B.Tech – Computer Science & Engineering (AI & Machine Learning)**
 
-I'm passionate about building AI-powered applications that solve real-world problems. I enjoy working with **Python, FastAPI, LangGraph, React, and Generative AI**, and I'm always exploring new ways to create practical, user-focused solutions.
+Passionate about building AI-powered applications with **Python, FastAPI, React, LangGraph, and Generative AI** to solve real-world problems.
 
 ---
 
-⭐ **If you found this project helpful, consider giving it a Star on GitHub!**
-````
+⭐ If you found this project useful, consider giving it a **Star** on GitHub!
